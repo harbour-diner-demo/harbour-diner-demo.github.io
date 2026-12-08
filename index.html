@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Harbour Diner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <span class="brand">Harbour Diner</span>
+      <p>A small diner by the quay. Fictional demo site: nothing here is real food, and no order is taken.</p>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menu</h2>
+        <form id="filter-form">
+          <fieldset><legend>Show dishes that are</legend><div id="diet-boxes" class="boxes"></div></fieldset>
+          <fieldset><legend>Without</legend><div id="allergen-boxes" class="boxes"></div></fieldset>
+          <p id="filter-status" role="status"></p>
+        </form>
+        <div class="scroll"><table>
+          <thead><tr><th>Dish</th><th>Price</th><th>Fits</th><th>Allergens</th><th>Why not</th></tr></thead>
+          <tbody id="menu-rows"></tbody>
+        </table></div>
+      </section>
+      <section class="panel" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Good to know</h2>
+        <p><strong>Hours.</strong> <span id="hours"></span></p>
+        <p><strong>Allergies.</strong> <span id="kitchen-note"></span></p>
+        <p><strong>Ordering.</strong> <span id="ordering"></span></p>
+        <p><strong>Your diet.</strong> If you keep your diet and allergens on <a id="steward-link" href="https://pocket-steward.github.io/">Pocket Steward</a>, this page can ask it. You choose there what it learns.</p>
+        <p><button type="button" id="ask-steward">Ask my Pocket Steward for my diet</button> <span class="hint">No AI key needed. It opens Pocket Steward's own window; nothing is ticked there until you tick it.</span></p>
+        <p id="ask-steward-status" role="status"></p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Harbour Diner</h2>
+  <p>The assistant answers from this page's menu and finds the dishes that fit your diet. It can ask your own Pocket Steward for your diet, after you agree.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+    </main>
+  </body>
+</html>

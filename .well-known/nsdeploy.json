@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbour_diner",
+      "front_man": "harbour_diner_assistant",
+      "aliases": [
+        "harbour_diner",
+        "harbour_diner_assistant"
+      ],
+      "url": "harbour_diner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
